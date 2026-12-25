@@ -21,7 +21,7 @@ export default function App() {
         <div className="header-inner">
           <div className="logo">
             <span className="logo-icon">⚡</span>
-            <span className="logo-text">CERAH Power Decarbonization &amp; Media Dashboard</span>
+            <span className="logo-text">CERAH Power Decarbonization &amp; Media Pipeline</span>
           </div>
           <nav className="nav">
             {TABS.map(t => (
