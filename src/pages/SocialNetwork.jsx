@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from 'react'
-import { fetchSNANetwork, getSnaExportUrl } from '../api'
+import { fetchSNANetwork } from '../api'
 import StatCard from '../components/StatCard'
 import Section  from '../components/Section'
 import Spinner  from '../components/Spinner'
@@ -165,27 +165,6 @@ export default function SocialNetwork() {
               <input type="checkbox" checked={decarbOnly} onChange={e => setDecarbOnly(e.target.checked)} />
               Decarb Topics Only
             </label>
-            <a
-              href={getSnaExportUrl('nodes.csv', { decarbonization_only: decarbOnly })}
-              className="btn-primary"
-              style={{ background: '#059669', fontSize: 12, padding: '6px 10px', textDecoration: 'none' }}
-            >
-              Nodes CSV
-            </a>
-            <a
-              href={getSnaExportUrl('edges.csv', { decarbonization_only: decarbOnly })}
-              className="btn-primary"
-              style={{ background: '#0284c7', fontSize: 12, padding: '6px 10px', textDecoration: 'none' }}
-            >
-              Edges CSV
-            </a>
-            <a
-              href={getSnaExportUrl('graph.gexf', { decarbonization_only: decarbOnly })}
-              className="btn-primary"
-              style={{ background: '#7c3aed', fontSize: 12, padding: '6px 10px', textDecoration: 'none' }}
-            >
-              Gephi (.gexf)
-            </a>
           </div>
         </div>
 

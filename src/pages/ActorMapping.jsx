@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react'
-import { fetchStatements, getCsvExportUrl } from '../api'
+import { fetchStatements } from '../api'
 import Section from '../components/Section'
 import Spinner from '../components/Spinner'
 import './Articles.css'
@@ -48,14 +48,6 @@ export default function ActorMapping() {
 
   useEffect(() => { load() }, [load])
 
-  const csvUrl = getCsvExportUrl({
-    year: year || undefined,
-    klasifikasi_media: mediaTier || undefined,
-    kategori_aktor: actorCat || undefined,
-    sikap: stance || undefined,
-    decarbonization_only: decarbOnly,
-  })
-
   return (
     <div className="articles-page">
       <div className="controls">
@@ -91,9 +83,6 @@ export default function ActorMapping() {
             <input type="checkbox" checked={decarbOnly} onChange={e => { setDecarbOnly(e.target.checked); setOffset(0) }} />
             Decarb Topics Only
           </label>
-          <a href={csvUrl} className="btn-primary" style={{ background: '#059669' }}>
-            ⬇ Export CSV (CERAH)
-          </a>
         </div>
       </div>
 
